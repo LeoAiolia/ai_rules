@@ -15,7 +15,6 @@
 | Flutter | `pubspec.yaml` 含 `flutter:` | `${AI_RULES_REPO}/rules/lang/flutter.md` |
 | iOS App | `*.xcodeproj` / `*.xcworkspace` / `Podfile` | `${AI_RULES_REPO}/rules/lang/swift.md` |
 | Android | `build.gradle*` / `settings.gradle*` 且有 `android/` 目录或 `applicationId` | `${AI_RULES_REPO}/rules/lang/android.md` |
-| React Native | `package.json` 依赖含 `react-native`，且有 `ios/` + `android/` | 暂无规则文件 |
 
 不要识别为目标平台：
 
