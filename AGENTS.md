@@ -45,7 +45,7 @@ CLAUDE.md  AGENTS.md  user_rules/     并 inline 到该项目的 AGENTS.md
 
 | scope | 行为 | 用于 |
 |---|---|---|
-| `single` | 把 `rules/global/*.md` 按 NN- 顺序拼成一个文件，写到 `output` 路径 | Claude Code (`~/.claude/CLAUDE.md`)、Codex (`~/.codex/AGENTS.md`) |
+| `single` | 把 `rules/global/*.md` 按 NN- 顺序拼成一个文件，写到 `output` 路径 | Claude Code (`~/.claude/CLAUDE.md`)、Codex (`~/.codex/AGENTS.md`)、Antigravity (`~/.gemini/GEMINI.md`)、OpenCode (`~/.config/opencode/AGENTS.md`)、DeepSeek Harness (`~/.dsh/AGENTS.md`)、Pi (`~/.pi/agent/AGENTS.md`)、Oh-My-Pi (`~/.omp/agent/AGENTS.md`) |
 | `multi` | 把 `rules/global/*.md` 多文件复制到 `output` 目录 | Trae / Trae CN (`~/.trae*/user_rules/`) —— Trae 原生按多文件加载 |
 
 ### 模板替换

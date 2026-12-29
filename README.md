@@ -8,6 +8,11 @@
 |---|---|---|
 | Claude Code | 单文件（拼接） | `~/.claude/CLAUDE.md` |
 | Codex | 单文件（拼接） | `~/.codex/AGENTS.md` |
+| Antigravity (CLI / 桌面端) | 单文件（拼接） | `~/.gemini/GEMINI.md` |
+| OpenCode | 单文件（拼接） | `~/.config/opencode/AGENTS.md` |
+| DeepSeek Harness | 单文件（拼接） | `~/.dsh/AGENTS.md` |
+| Pi | 单文件（拼接） | `~/.pi/agent/AGENTS.md` |
+| Oh-My-Pi | 单文件（拼接） | `~/.omp/agent/AGENTS.md` |
 | Trae | 多文件 | `~/.trae/user_rules/` |
 | Trae CN | 多文件 | `~/.trae-cn/user_rules/` |
 
@@ -41,6 +46,6 @@ npm run sync:dry      # 预演，不写入
 
 ## FAQ
 
-- **Claude Code 为什么直接写 `~/.claude/CLAUDE.md`？** 全局只读该文件；`@AGENTS.md` 导入层是项目级约定。
+- **Claude Code 为什么全局仍写 `~/.claude/CLAUDE.md`？** Claude Code 项目级已原生回退读取 `AGENTS.md`，但用户级全局配置路径仍为 `~/.claude/CLAUDE.md`。
 - **Trae 为什么多文件？** Trae 原生从 `user_rules/` 加载多个 `.md`。
 - **项目级规则何时更新？** 在该项目重跑 `/init`（inline 注入的代价）。

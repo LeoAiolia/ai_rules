@@ -2,9 +2,8 @@
 
 ## 文档结构
 
-- **`AGENTS.md`**：写全部正文（项目简介、常用命令、架构概览、约定 + 注入的平台规则），是跨工具共享的事实源。
-- **`CLAUDE.md`**：只写一行 `@AGENTS.md`。项目仓库只跟踪 `AGENTS.md`。
-- 已有 `AGENTS.md` 的项目只改 `AGENTS.md`；已有 `CLAUDE.md` 且内容是正文的，建议迁移到 `AGENTS.md` 后改成 `@AGENTS.md`。
+- 项目级指令统一只维护根路径的 **`AGENTS.md`**（写全部正文：项目简介、常用命令、架构概览、约定 + 注入的平台规则），跨工具共享（Claude Code / Codex / Antigravity / OpenCode / DeepSeek Harness / Pi / Oh-My-Pi 均原生加载）。
+- 已有 `AGENTS.md` 的项目直接更新它；若项目仅有 `CLAUDE.md`，建议将内容迁移至 `AGENTS.md` 后删除 `CLAUDE.md`（避免 Claude Code 优先读取旧 `CLAUDE.md` 而忽略 `AGENTS.md`）。
 
 ## 平台规则注入
 

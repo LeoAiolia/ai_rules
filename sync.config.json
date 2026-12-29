@@ -12,6 +12,31 @@
       "output": "~/.codex/AGENTS.md"
     },
     {
+      "name": "Antigravity (全局 CLI / 桌面端)",
+      "scope": "single",
+      "output": "~/.gemini/GEMINI.md"
+    },
+    {
+      "name": "OpenCode (全局)",
+      "scope": "single",
+      "output": "~/.config/opencode/AGENTS.md"
+    },
+    {
+      "name": "DeepSeek Harness (全局)",
+      "scope": "single",
+      "output": "~/.dsh/AGENTS.md"
+    },
+    {
+      "name": "Pi (全局)",
+      "scope": "single",
+      "output": "~/.pi/agent/AGENTS.md"
+    },
+    {
+      "name": "Oh-My-Pi (全局)",
+      "scope": "single",
+      "output": "~/.omp/agent/AGENTS.md"
+    },
+    {
       "name": "Trae (全局)",
       "scope": "multi",
       "output": "~/.trae/user_rules"
