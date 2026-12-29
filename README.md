@@ -23,12 +23,13 @@
 需要 Node.js ≥ 16。
 
 ```bash
-npm run sync          # 交互式同步（输入 1,3 / 1-3 / a 全部 / q 退出）
+npm run sync          # 交互式同步（输入 1,3 / 1-3 / a 全部已安装 / q 退出）
 npm run sync:dry      # 预演，不写入
 ./scripts/sync.sh     # 默认 dry-run；输入 r 进入正式写入
 ```
 
-写入前会清理目标目录下匹配 `NN-*.md` 的旧文件，不动其他文件；源文件中的 `${AI_RULES_REPO}` 会被替换为本仓库绝对路径。
+- 菜单会自动检测各平台是否已安装（按 `sync.config.json` 的 `detect.commands` / `detect.paths`）；选 `a` 时自动跳过未安装平台，显式输入编号则可强制同步。
+- 写入前会清理目标目录下匹配 `NN-*.md` 的旧文件，不动其他文件；源文件中的 `${AI_RULES_REPO}` 会被替换为本仓库绝对路径。
 
 ## 配置（`sync.config.json`）
 

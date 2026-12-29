@@ -54,6 +54,7 @@ CLAUDE.md  AGENTS.md  user_rules/     并 inline 到该项目的 AGENTS.md
 
 ### 同次运行的状态
 
+- 每个目标可配置 `detect`（`commands` / `paths`，命中任意一项即视为已安装）。输入 `a` 时自动跳过未安装平台；显式输入编号仍可强制写入。
 - 写入前先调 `clearStaleRuleFiles(dir)` 删除目标目录下匹配 `NN-*.md` 模式的旧文件——不会误删用户其他文件。
 - `single` 模式直接覆盖输出文件（顶部带"自动生成、勿编辑"标记）。
 

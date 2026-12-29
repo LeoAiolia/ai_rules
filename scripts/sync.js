@@ -24,6 +24,11 @@ const TargetScope = Object.freeze({
   MULTI: 'multi',
 });
 
+const SelectionMode = Object.freeze({
+  ALL: 'all',
+  EXPLICIT: 'explicit',
+});
+
 const CliFlag = Object.freeze({
   DRY_RUN: '--dry',
 });
@@ -51,6 +56,7 @@ const TEMPLATE_VARS = Object.freeze({
 
 const logger = {
   info: (msg) => console.log(`[INFO]  ${msg}`),
+  skip: (msg) => console.log(`[SKIP]  ${msg}`),
   warn: (msg) => console.warn(`[WARN]  ${msg}`),
   error: (msg) => console.error(`[ERROR] ${msg}`),
   ok: (msg) => console.log(`[OK]    ${msg}`),
@@ -132,6 +138,40 @@ function clearStaleRuleFiles(dir) {
   }
 }
 
+function commandExists(cmd) {
+  const pathEnv = process.env.PATH || '';
+  const dirs = pathEnv.split(path.delimiter).filter(Boolean);
+  for (const dir of dirs) {
+    const candidate = path.join(dir, cmd);
+    try {
+      fs.accessSync(candidate, fs.constants.X_OK);
+      if (fs.statSync(candidate).isFile()) return true;
+    } catch {
+      // ignore
+    }
+  }
+  return false;
+}
+
+function detectTarget(target) {
+  const { detect } = target;
+  if (!detect) return { installed: true };
+
+  if (Array.isArray(detect.commands)) {
+    for (const cmd of detect.commands) {
+      if (commandExists(cmd)) return { installed: true };
+    }
+  }
+
+  if (Array.isArray(detect.paths)) {
+    for (const rawPath of detect.paths) {
+      if (fs.existsSync(expandHome(rawPath))) return { installed: true };
+    }
+  }
+
+  return { installed: false };
+}
+
 // ============ 交互 ============
 
 function createPrompt() {
@@ -148,7 +188,10 @@ function parseSelection(input, totalCount) {
   const trimmed = input.trim().toLowerCase();
   if (trimmed === 'q' || trimmed === 'quit' || trimmed === 'exit') return null;
   if (trimmed === 'a' || trimmed === 'all' || trimmed === '') {
-    return Array.from({ length: totalCount }, (_, i) => i);
+    return {
+      mode: SelectionMode.ALL,
+      indices: Array.from({ length: totalCount }, (_, i) => i),
+    };
   }
   const selected = new Set();
   const invalid = [];
@@ -175,7 +218,10 @@ function parseSelection(input, totalCount) {
   if (invalid.length > 0) {
     logger.warn(`忽略无效输入: ${invalid.join(', ')}`);
   }
-  return Array.from(selected).sort((a, b) => a - b);
+  return {
+    mode: SelectionMode.EXPLICIT,
+    indices: Array.from(selected).sort((a, b) => a - b),
+  };
 }
 
 function describeScope(target) {
@@ -189,14 +235,15 @@ function describeScope(target) {
   }
 }
 
-function printMenu(targets) {
+function printMenu(targets, detections) {
   logger.plain('');
   logger.plain('==== 可同步的目标 ====');
   targets.forEach((t, i) => {
-    logger.plain(`  ${String(i + 1).padStart(2)}. ${t.name}  ${describeScope(t)}`);
+    const status = detections[i].installed ? '✓ 已安装' : '✗ 未安装';
+    logger.plain(`  ${String(i + 1).padStart(2)}. [${status}] ${t.name}  ${describeScope(t)}`);
   });
   logger.plain('');
-  logger.plain('输入示例：1,3  或  1-3  或  a（全部）  或  q（退出）');
+  logger.plain('输入示例：1,3  或  1-3  或  a（全部已安装，自动跳过未安装）  或  q（退出）');
 }
 
 // ============ 目标分发 ============
@@ -270,33 +317,47 @@ async function main() {
     process.exit(ExitCode.CONFIG_ERROR);
   }
 
+  const detections = config.targets.map(detectTarget);
   const rl = createPrompt();
 
   try {
-    printMenu(config.targets);
+    printMenu(config.targets, detections);
     const answer = await askQuestion(rl, '请选择要同步的目标: ');
-    const indices = parseSelection(answer, config.targets.length);
+    const selection = parseSelection(answer, config.targets.length);
 
-    if (indices === null) {
+    if (selection === null) {
       logger.info('已退出');
       process.exit(ExitCode.SUCCESS);
     }
-    if (indices.length === 0) {
+    if (selection.indices.length === 0) {
       logger.warn('未选择任何目标');
       process.exit(ExitCode.SUCCESS);
     }
 
-    logger.info(`已选择 ${indices.length} 个目标${isDryRun ? '（dry-run）' : ''}`);
+    logger.info(`已选择 ${selection.indices.length} 个目标${isDryRun ? '（dry-run）' : ''}`);
     logger.info(`源文件 (${sourceFiles.length}): ${sourceFiles.map((f) => f.name).join(', ')}`);
     logger.plain('');
 
     const ctx = { sourceFiles, isDryRun };
 
     let successCount = 0;
+    let skipCount = 0;
     let failCount = 0;
 
-    for (const idx of indices) {
+    for (const idx of selection.indices) {
       const target = config.targets[idx];
+      const { installed } = detections[idx];
+
+      if (!installed && selection.mode === SelectionMode.ALL) {
+        logger.skip(`${target.name}（未检测到已安装，已跳过；如需强制同步请直接输入编号 ${idx + 1}）`);
+        skipCount += 1;
+        continue;
+      }
+
+      if (!installed && selection.mode === SelectionMode.EXPLICIT) {
+        logger.warn(`${target.name} 未检测到已安装，按显式编号继续`);
+      }
+
       try {
         handleTarget(target, ctx);
         successCount += 1;
@@ -307,7 +368,7 @@ async function main() {
     }
 
     logger.plain('');
-    logger.info(`完成: 成功 ${successCount} / 失败 ${failCount}`);
+    logger.info(`完成: 成功 ${successCount} / 跳过 ${skipCount} / 失败 ${failCount}`);
   } finally {
     rl.close();
   }

@@ -4,47 +4,88 @@
     {
       "name": "Claude Code (全局)",
       "scope": "single",
-      "output": "~/.claude/CLAUDE.md"
+      "output": "~/.claude/CLAUDE.md",
+      "detect": {
+        "commands": ["claude"],
+        "paths": ["~/.claude"]
+      }
     },
     {
       "name": "Codex (全局)",
       "scope": "single",
-      "output": "~/.codex/AGENTS.md"
+      "output": "~/.codex/AGENTS.md",
+      "detect": {
+        "commands": ["codex"],
+        "paths": ["~/.codex"]
+      }
     },
     {
       "name": "Antigravity (全局 CLI / 桌面端)",
       "scope": "single",
-      "output": "~/.gemini/GEMINI.md"
+      "output": "~/.gemini/GEMINI.md",
+      "detect": {
+        "commands": ["agy"],
+        "paths": [
+          "/Applications/Antigravity.app",
+          "~/Applications/Antigravity.app",
+          "~/.gemini/antigravity",
+          "~/.gemini/antigravity-cli"
+        ]
+      }
     },
     {
       "name": "OpenCode (全局)",
       "scope": "single",
-      "output": "~/.config/opencode/AGENTS.md"
+      "output": "~/.config/opencode/AGENTS.md",
+      "detect": {
+        "commands": ["opencode"],
+        "paths": ["~/.config/opencode"]
+      }
     },
     {
       "name": "DeepSeek Harness (全局)",
       "scope": "single",
-      "output": "~/.dsh/AGENTS.md"
+      "output": "~/.dsh/AGENTS.md",
+      "detect": {
+        "commands": ["dsh"],
+        "paths": ["~/.dsh"]
+      }
     },
     {
       "name": "Pi (全局)",
       "scope": "single",
-      "output": "~/.pi/agent/AGENTS.md"
+      "output": "~/.pi/agent/AGENTS.md",
+      "detect": {
+        "commands": ["pi"],
+        "paths": ["~/.pi"]
+      }
     },
     {
       "name": "Oh-My-Pi (全局)",
       "scope": "single",
-      "output": "~/.omp/agent/AGENTS.md"
+      "output": "~/.omp/agent/AGENTS.md",
+      "detect": {
+        "commands": ["omp"],
+        "paths": ["~/.omp"]
+      }
     },
     {
       "name": "Trae (全局)",
       "scope": "multi",
-      "output": "~/.trae/user_rules"
+      "output": "~/.trae/user_rules",
+      "detect": {
+        "commands": ["trae"],
+        "paths": ["/Applications/Trae.app", "~/Applications/Trae.app", "~/.trae"]
+      }
     },
     {
       "name": "Trae CN (全局)",
       "scope": "multi",
-      "output": "~/.trae-cn/user_rules"
+      "output": "~/.trae-cn/user_rules",
+      "detect": {
+        "commands": ["trae-cn"],
+        "paths": ["/Applications/Trae CN.app", "~/Applications/Trae CN.app", "~/.trae-cn"]
+      }
     }
   ]
 }
